@@ -1,0 +1,446 @@
+{
+  "pageIntent": {
+    "type": "landing",
+    "confidence": 0.45,
+    "path": "/",
+    "title": "",
+    "description": "",
+    "signals": [
+      {
+        "kind": "url",
+        "type": "landing",
+        "weight": 0.45,
+        "detail": "root-path"
+      }
+    ],
+    "alternates": [],
+    "needsSmart": true
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 61.5
+        },
+        "buttonCount": 0,
+        "cardCount": 5,
+        "slots": {
+          "lede": "Inloggen"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 61.5,
+          "w": 1280,
+          "h": 100
+        },
+        "buttonCount": 0,
+        "cardCount": 93,
+        "slots": {
+          "lede": "HOME\nONDERWIJS\nORGANISATIE\nNIEUWE LEERLINGEN\nCONTACT"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 2,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 590.921875,
+          "y": 91.5,
+          "w": 553.078125,
+          "h": 40
+        },
+        "buttonCount": 0,
+        "cardCount": 45,
+        "slots": {
+          "lede": "HOME\nONDERWIJS\nORGANISATIE\nNIEUWE LEERLINGEN\nCONTACT"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 3,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "buttonCount": 0,
+        "cardCount": 48,
+        "slots": {},
+        "needsSmart": false
+      },
+      {
+        "index": 4,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 161.5,
+          "w": 1280,
+          "h": 600
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": true
+      },
+      {
+        "index": 5,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": " ONTWIKKEL JOUW TALENTEN OP HELEN PARKHURST",
+        "bounds": {
+          "x": 0,
+          "y": 761.5,
+          "w": 1280,
+          "h": 148
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": " ONTWIKKEL JOUW TALENTEN OP HELEN PARKHURST"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 6,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 909.5,
+          "w": 1280,
+          "h": 879.5
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "AANMELDEN\nTECHNASIUM\nDALTONONDERWIJS\nNIEUWE LEERLINGEN\nBÈTA-MAVO\nTOPSPORT"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 7,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 1789,
+          "w": 1280,
+          "h": 210
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": true
+      },
+      {
+        "index": 8,
+        "tag": "section",
+        "role": "testimonial",
+        "subrole": null,
+        "confidence": 0.8,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 1999,
+          "w": 1280,
+          "h": 400
+        },
+        "buttonCount": 2,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 2,
+          "lede": "\"WIJ BIEDEN MEER DAN EEN DIPLOMA\"\nMEER INFORMATIE"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 9,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "NIEUWS",
+        "bounds": {
+          "x": 0,
+          "y": 2399,
+          "w": 1280,
+          "h": 118
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "NIEUWS"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 10,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 2517,
+          "w": 1280,
+          "h": 1002.6875
+        },
+        "buttonCount": 4,
+        "cardCount": 3,
+        "slots": {
+          "ctaCount": 4,
+          "lede": "GESLAAGD!\n11 juni 2026"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 11,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 3519.6875,
+          "w": 1280,
+          "h": 88
+        },
+        "buttonCount": 2,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 2,
+          "lede": "MEER NIEUWS"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 12,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 3607.6875,
+          "w": 1280,
+          "h": 210
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": true
+      },
+      {
+        "index": 13,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "AGENDA",
+        "bounds": {
+          "x": 0,
+          "y": 3817.6875,
+          "w": 1280,
+          "h": 128
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "AGENDA"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 14,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 3945.6875,
+          "w": 1280,
+          "h": 521.9375
+        },
+        "buttonCount": 2,
+        "cardCount": 6,
+        "slots": {
+          "ctaCount": 2,
+          "lede": "15 SEPTEMBER 2026"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 15,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 4467.625,
+          "w": 1280,
+          "h": 88
+        },
+        "buttonCount": 2,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 2,
+          "lede": "NAAR AGENDA"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 16,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 4555.625,
+          "w": 1280,
+          "h": 210
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": true
+      },
+      {
+        "index": 17,
+        "tag": "section",
+        "role": "testimonial",
+        "subrole": null,
+        "confidence": 0.8,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 4765.625,
+          "w": 1280,
+          "h": 531.75
+        },
+        "buttonCount": 0,
+        "cardCount": 3,
+        "slots": {
+          "lede": "\"Wij ervaren dat wij onszelf kunnen zijn op HP. Er zijn leerlingen die dat nog wel moeilijk vinden en dat willen wij doorbreken omdat iedereen gelijk is. Dit willen wij onder andere doen met GSA (Gender and Sexuality Alliance). \""
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 18,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 5297.375,
+          "w": 1280,
+          "h": 800
+        },
+        "buttonCount": 0,
+        "cardCount": 3,
+        "slots": {
+          "lede": "/ TALENTEN IN BEELD: \n  / MUZIEK"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 19,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 6097.375,
+          "w": 1280,
+          "h": 268
+        },
+        "buttonCount": 0,
+        "cardCount": 9,
+        "slots": {
+          "lede": "Onderdeel van\nMEEST BEZOCHT:\nKalender\nNieuwe leerlingen\nOnderwijsaanbod\nDaltononderwijs\nTechnasium\nBongerdstraat 1\n1326 AA Almere\n036 535 70 00\ninfo@helenparkhurst.asg.nl"
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "content": 14,
+      "nav": 3,
+      "testimonial": 2,
+      "footer": 1
+    },
+    "readingOrder": [
+      "content",
+      "nav",
+      "nav",
+      "nav",
+      "content",
+      "content",
+      "content",
+      "content",
+      "testimonial",
+      "content",
+      "content",
+      "content",
+      "content",
+      "content",
+      "content",
+      "content",
+      "content",
+      "testimonial",
+      "content",
+      "footer"
+    ]
+  }
+}

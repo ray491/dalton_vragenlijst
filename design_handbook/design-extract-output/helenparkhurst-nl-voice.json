@@ -1,0 +1,51 @@
+{
+  "tone": "friendly",
+  "pronoun": "third-person",
+  "headingStyle": "Sentence case",
+  "headingLengthClass": "tight",
+  "ctaVerbs": [
+    {
+      "value": "meer",
+      "count": 8
+    },
+    {
+      "value": "lees",
+      "count": 2
+    },
+    {
+      "value": "naar",
+      "count": 2
+    }
+  ],
+  "buttonPatterns": [
+    {
+      "value": "meer lezen",
+      "count": 4
+    },
+    {
+      "value": "meer informatie",
+      "count": 2
+    },
+    {
+      "value": "meer nieuws",
+      "count": 2
+    },
+    {
+      "value": "lees meer",
+      "count": 2
+    },
+    {
+      "value": "naar agenda",
+      "count": 2
+    }
+  ],
+  "sampleHeadings": [
+    " ONTWIKKEL JOUW TALENTEN OP HELEN PARKHURST",
+    "NIEUWS",
+    "AGENDA"
+  ],
+  "stats": {
+    "buttons": 12,
+    "headings": 3
+  }
+}

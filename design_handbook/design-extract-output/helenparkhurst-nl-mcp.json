@@ -1,0 +1,783 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 798,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ]
+      },
+      {
+        "hex": "#3e4c59",
+        "rgb": {
+          "r": 62,
+          "g": 76,
+          "b": 89,
+          "a": 1
+        },
+        "hsl": {
+          "h": 209,
+          "s": 18,
+          "l": 30
+        },
+        "count": 126,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#edf2f7",
+        "rgb": {
+          "r": 237,
+          "g": 242,
+          "b": 247,
+          "a": 1
+        },
+        "hsl": {
+          "h": 210,
+          "s": 38,
+          "l": 95
+        },
+        "count": 106,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#f5f7fa",
+        "rgb": {
+          "r": 245,
+          "g": 247,
+          "b": 250,
+          "a": 1
+        },
+        "hsl": {
+          "h": 216,
+          "s": 33,
+          "l": 97
+        },
+        "count": 97,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#cbd2d9",
+        "rgb": {
+          "r": 203,
+          "g": 210,
+          "b": 217,
+          "a": 1
+        },
+        "hsl": {
+          "h": 210,
+          "s": 16,
+          "l": 82
+        },
+        "count": 42,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#4c40e4",
+        "rgb": {
+          "r": 76,
+          "g": 64,
+          "b": 228,
+          "a": 1
+        },
+        "hsl": {
+          "h": 244,
+          "s": 75,
+          "l": 57
+        },
+        "count": 35,
+        "contexts": [
+          "background",
+          "border",
+          "text"
+        ]
+      },
+      {
+        "hex": "#323f4b",
+        "rgb": {
+          "r": 50,
+          "g": 63,
+          "b": 75,
+          "a": 1
+        },
+        "hsl": {
+          "h": 209,
+          "s": 20,
+          "l": 25
+        },
+        "count": 14,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#1f2933",
+        "rgb": {
+          "r": 31,
+          "g": 41,
+          "b": 51,
+          "a": 1
+        },
+        "hsl": {
+          "h": 210,
+          "s": 24,
+          "l": 16
+        },
+        "count": 12,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#429497",
+        "rgb": {
+          "r": 66,
+          "g": 148,
+          "b": 151,
+          "a": 1
+        },
+        "hsl": {
+          "h": 182,
+          "s": 39,
+          "l": 43
+        },
+        "count": 10,
+        "contexts": [
+          "background"
+        ]
+      },
+      {
+        "hex": "#ff8f00",
+        "rgb": {
+          "r": 255,
+          "g": 143,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 34,
+          "s": 100,
+          "l": 50
+        },
+        "count": 9,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#b8de00",
+        "rgb": {
+          "r": 184,
+          "g": 222,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 70,
+          "s": 100,
+          "l": 44
+        },
+        "count": 6,
+        "contexts": [
+          "background",
+          "border"
+        ]
+      },
+      {
+        "hex": "#00466a",
+        "rgb": {
+          "r": 0,
+          "g": 70,
+          "b": 106,
+          "a": 1
+        },
+        "hsl": {
+          "h": 200,
+          "s": 100,
+          "l": 21
+        },
+        "count": 2,
+        "contexts": [
+          "text"
+        ]
+      },
+      {
+        "hex": "#9999ff",
+        "rgb": {
+          "r": 153,
+          "g": 153,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 240,
+          "s": 100,
+          "l": 80
+        },
+        "count": 1,
+        "contexts": [
+          "background"
+        ]
+      },
+      {
+        "hex": "#ffde00",
+        "rgb": {
+          "r": 255,
+          "g": 222,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 52,
+          "s": 100,
+          "l": 50
+        },
+        "count": 1,
+        "contexts": [
+          "background"
+        ]
+      }
+    ]
+  },
+  "regions": [
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 61.5
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 5,
+      "className": "block-54-1 light"
+    },
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 0,
+        "y": 61.5,
+        "w": 1280,
+        "h": 100
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 93,
+      "className": "block-4-1 light"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 590.921875,
+        "y": 91.5,
+        "w": 553.078125,
+        "h": 40
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 45,
+      "className": "menu-1 dark default-menu"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 48,
+      "className": "hamburger-menu-1 dark hamburger-menu"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 161.5,
+        "w": 1280,
+        "h": 600
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "dark"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 761.5,
+        "w": 1280,
+        "h": 148
+      },
+      "heading": " ONTWIKKEL JOUW TALENTEN OP HELEN PARKHURST",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "light"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 909.5,
+        "w": 1280,
+        "h": 879.5
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "light"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 1789,
+        "w": 1280,
+        "h": 210
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "light rechts-naar-links"
+    },
+    {
+      "role": "testimonials",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 1999,
+        "w": 1280,
+        "h": 400
+      },
+      "heading": null,
+      "buttonCount": 2,
+      "cardCount": 0,
+      "className": "dark"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 2399,
+        "w": 1280,
+        "h": 118
+      },
+      "heading": "NIEUWS",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "light"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 2517,
+        "w": 1280,
+        "h": 1002.6875
+      },
+      "heading": null,
+      "buttonCount": 4,
+      "cardCount": 3,
+      "className": "light-shade"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 3519.6875,
+        "w": 1280,
+        "h": 88
+      },
+      "heading": null,
+      "buttonCount": 2,
+      "cardCount": 0,
+      "className": "light"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 3607.6875,
+        "w": 1280,
+        "h": 210
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "light links-naar-rechts"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 3817.6875,
+        "w": 1280,
+        "h": 128
+      },
+      "heading": "AGENDA",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "light"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 3945.6875,
+        "w": 1280,
+        "h": 521.9375
+      },
+      "heading": null,
+      "buttonCount": 2,
+      "cardCount": 6,
+      "className": "light-shade"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 4467.625,
+        "w": 1280,
+        "h": 88
+      },
+      "heading": null,
+      "buttonCount": 2,
+      "cardCount": 0,
+      "className": "light"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 4555.625,
+        "w": 1280,
+        "h": 210
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "light rechts-naar-links"
+    },
+    {
+      "role": "testimonials",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 4765.625,
+        "w": 1280,
+        "h": 531.75
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 3,
+      "className": "light"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 5297.375,
+        "w": 1280,
+        "h": 800
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 3,
+      "className": "dark"
+    },
+    {
+      "role": "footer",
+      "tag": "footer",
+      "bounds": {
+        "x": 0,
+        "y": 6097.375,
+        "w": 1280,
+        "h": 268
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 9,
+      "className": "block-12-1 dark"
+    }
+  ],
+  "componentClusters": [
+    {
+      "kind": "input",
+      "structuralHash": "input",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 70, 106)",
+            "padding": "0px 10px 0px 10px",
+            "borderRadius": "0px",
+            "border": "0px inset rgb(255, 255, 255)",
+            "fontSize": "13px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 1
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "div>a",
+      "instanceCount": 6,
+      "variants": [
+        {
+          "css": {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(0, 0, 0)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(0, 0, 0)",
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 6
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "a",
+      "instanceCount": 6,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 143, 0)",
+            "color": "rgb(255, 255, 255)",
+            "padding": "13px 24px 13px 24px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 3
+        },
+        {
+          "css": {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 143, 0)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(255, 143, 0)",
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 2
+        },
+        {
+          "css": {
+            "background": "rgb(76, 64, 228)",
+            "color": "rgb(245, 247, 250)",
+            "padding": "12px 23px 12px 23px",
+            "borderRadius": "0px",
+            "border": "0px solid rgb(76, 64, 228)",
+            "fontSize": "12px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 1
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "structuralHash": "div>article>article",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 222, 0)",
+            "color": "rgb(0, 0, 0)",
+            "padding": "28px 72px 28px 72px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(0, 0, 0)",
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 1
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "structuralHash": "div>div>div>div",
+      "instanceCount": 3,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(184, 222, 0)",
+            "color": "rgb(0, 0, 0)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "border": "5px solid rgb(184, 222, 0)",
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 3
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "remediation": [
+      {
+        "fg": "#ffffff",
+        "bg": "#ff8f00",
+        "ratio": 2.29,
+        "rule": "AA-normal",
+        "suggestion": {
+          "replace": "fg",
+          "color": "#000000",
+          "newRatio": 9.18
+        }
+      },
+      {
+        "fg": "#f5f7fa",
+        "bg": "#ff8f00",
+        "ratio": 2.13,
+        "rule": "AA-large",
+        "suggestion": {
+          "replace": "fg",
+          "color": "#000000",
+          "newRatio": 9.18
+        }
+      },
+      {
+        "fg": "#edf2f7",
+        "bg": "#429497",
+        "ratio": 3.15,
+        "rule": "AA-normal",
+        "suggestion": {
+          "replace": "fg",
+          "color": "#000000",
+          "newRatio": 5.91
+        }
+      }
+    ]
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "https://www.helenparkhurst.nl/css/s25.css",
+        "totalBytes": 11,
+        "usedBytes": 0,
+        "unusedBytes": 11,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://www.helenparkhurst.nl/data/wcf/theme/pr-2021/css/page-137.css",
+        "totalBytes": 16887,
+        "usedBytes": 7650,
+        "unusedBytes": 9237,
+        "unusedPercent": 55
+      },
+      {
+        "url": "https://www.helenparkhurst.nl/data/wcf/theme/pr-2021/css/fonts.css?v=1619425499",
+        "totalBytes": 900,
+        "usedBytes": 0,
+        "unusedBytes": 900,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://fonts.googleapis.com/css?family=Alatsi:400,400i&display=swap",
+        "totalBytes": 1532,
+        "usedBytes": 0,
+        "unusedBytes": 1532,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://www.helenparkhurst.nl/data/wcf/theme/pr-2021/css/website.css",
+        "totalBytes": 148743,
+        "usedBytes": 28266,
+        "unusedBytes": 120477,
+        "unusedPercent": 81
+      }
+    ],
+    "totalBytes": 168073,
+    "usedBytes": 35916,
+    "unusedBytes": 132157,
+    "unusedPercent": 79,
+    "importantCount": 189,
+    "duplicates": 2855,
+    "vendorPrefixes": {
+      "webkit": 37,
+      "moz": 4,
+      "ms": 14,
+      "o": 0
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        1,
+        6,
+        7
+      ],
+      "average": [
+        0.18,
+        2.07,
+        1.11
+      ],
+      "count": 2999
+    },
+    "issues": [
+      "189 !important rules",
+      "2855 duplicate declarations",
+      "79% unused CSS"
+    ]
+  }
+}

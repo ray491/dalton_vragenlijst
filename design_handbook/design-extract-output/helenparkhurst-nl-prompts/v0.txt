@@ -1,0 +1,28 @@
+Build a landing page with this exact visual language.
+COLORS:
+  #000000
+  #3e4c59
+  #edf2f7
+  #f5f7fa
+  #cbd2d9
+  #4c40e4
+  #323f4b
+  #1f2933
+  #429497
+  #ff8f00
+  #b8de00
+  #00466a
+  #9999ff
+  #ffde00
+FONTS: [object Object], [object Object], [object Object], [object Object]
+SPACING: 4, 28, 36, 40, 50, 56, 60, 72
+RADIUS: 5, 24, 30, 50
+SHADOWS: rgba(0, 0, 0, 0) 0px 0px 0px 0px | rgba(0, 0, 0, 0.2) 0px 0px 5px 0px | rgba(0, 0, 0, 0.1) 0px 10px 20px 0px
+MATERIAL LANGUAGE: flat
+VOICE: Tone: friendly · Headings: Sentence case · CTA verbs: [object Object], [object Object], [object Object]
+LIBRARY: Use Bootstrap 5 utility classes. Customize via CSS variables.
+SECTIONS (in order):
+- testimonial
+- testimonial
+- footer
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

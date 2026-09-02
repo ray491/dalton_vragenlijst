@@ -1,0 +1,77 @@
+:root {
+  /* Colors — Primary */
+  --color-primary: #ff8f00;
+  --color-secondary: #4c40e4;
+  --color-accent: #b8de00;
+
+  /* Colors — Neutrals */
+  --color-neutral-50: #000000;
+  --color-neutral-100: #3e4c59;
+  --color-neutral-200: #edf2f7;
+  --color-neutral-300: #f5f7fa;
+  --color-neutral-400: #cbd2d9;
+  --color-neutral-500: #323f4b;
+  --color-neutral-600: #1f2933;
+
+  /* Colors — Backgrounds */
+  --color-bg: #ffffff;
+  --color-bg-1: #4c40e4;
+  --color-bg-2: #323f4b;
+  --color-bg-3: #000000;
+  --color-bg-4: #429497;
+  --color-bg-5: #9999ff;
+  --color-bg-6: #ffde00;
+  --color-bg-7: #b8de00;
+
+  /* Colors — Text */
+  --color-text: #000000;
+  --color-text-1: #3e4c59;
+  --color-text-2: #ffffff;
+  --color-text-3: #00466a;
+  --color-text-4: #f5f7fa;
+
+  /* Typography — Families */
+  --font-body: 'roboto-regular', sans-serif;
+  --font-heading: 'Alatsi', sans-serif;
+  --font-body: 'Times New Roman', sans-serif;
+  --font-heading: 'roboto-medium', sans-serif;
+
+  /* Typography — Scale */
+  --font-size-40: 40px;
+  --font-size-32: 32px;
+  --font-size-19: 19px;
+  --font-size-16: 16px;
+  --font-size-14: 14px;
+  --font-size-13: 13px;
+  --font-size-12: 12px;
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-28: 28px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-50: 50px;
+  --spacing-56: 56px;
+  --spacing-60: 60px;
+  --spacing-72: 72px;
+  --spacing-112: 112px;
+
+  /* Border Radius */
+  --radius-sm: 5px;
+  --radius-xl: 24px;
+  --radius-full: 30px;
+  --radius-full: 50px;
+
+  /* Box Shadows */
+  --shadow-sm: rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+  --shadow-sm: rgba(0, 0, 0, 0.2) 0px 0px 5px 0px;
+  --shadow-lg: rgba(0, 0, 0, 0.1) 0px 10px 20px 0px;
+
+  /* Original Site Variables */
+  /* — semantic — */
+  success: [object Object];
+  warning: [object Object];
+  error: [object Object];
+  info: [object Object];
+
+}
