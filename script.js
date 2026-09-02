@@ -449,34 +449,6 @@ function showToast(message) {
   }, 2600);
 }
 
-// ── Theme Switcher (Light / Dark) ───────────────────────────────────────────
-function initTheme() {
-  const savedTheme = localStorage.getItem('slimdalton-theme') || 'auto';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-
-  const toggleBtn = document.getElementById('theme-toggle');
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      let nextTheme = 'light';
-
-      if (currentTheme === 'light') {
-        nextTheme = 'dark';
-      } else if (currentTheme === 'dark') {
-        nextTheme = 'auto';
-      } else {
-        // From auto, toggle to opposite of current system
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        nextTheme = prefersDark ? 'light' : 'dark';
-      }
-
-      document.documentElement.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('slimdalton-theme', nextTheme);
-      showToast(`Thema: ${nextTheme === 'auto' ? 'Systeem' : (nextTheme === 'dark' ? 'Donker' : 'Licht')}`);
-    });
-  }
-}
-
 // ── Adblocker Detection Modal (Apple HIG Sheet Style) ───────────────────────
 async function checkAdBlocker() {
   await new Promise(resolve => setTimeout(resolve, 800));
@@ -543,7 +515,6 @@ function showAdblockModal() {
 
 // ── App Initialization ───────────────────────────────────────────────────────
 function init() {
-  initTheme();
   createDaySelection();
   makePills('pills-toets', 'count-toets');
   makePills('pills-huiswerk', 'count-huiswerk');
