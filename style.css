@@ -244,6 +244,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--hp-violet); out
 .footer-inner p { margin: 0; }
 .footer-brand { color: var(--hp-lime); font-family: Alatsi, Impact, sans-serif; font-size: 20px; }
 .footer-credit { text-align: center; }
+.footer-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer-note a:hover { color: var(--hp-lime); }
 .footer-note { color: var(--hp-pale); text-align: right; }
 
 .apple-toast { position: fixed; z-index: 300; left: 50%; bottom: 40px; display: flex; align-items: center; gap: 12px; padding: 16px 28px; background: var(--hp-slate); color: var(--hp-white); transform: translate(-50%, 100px); opacity: 0; transition: transform 160ms cubic-bezier(.2,0,0,1), opacity 160ms cubic-bezier(.2,0,0,1); box-shadow: var(--shadow-small); }
