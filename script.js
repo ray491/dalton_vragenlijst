@@ -335,6 +335,7 @@ function buildPlanning() {
 
   // Generate schedule
   currentPlanning = maakPlanning(hw, toets, vk, selectedDays);
+  applyTestTips(currentPlanning);
 
   // Update Quick Stats
   const statDays = document.getElementById('stat-days-count');
@@ -603,6 +604,309 @@ function animateResult(result) {
   });
 }
 
+// ── Somtoday login & automatic planning ──────────────────────────────────────
+let currentMode = null;
+let somtodayTests = [];
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function mapVakNaam(raw) {
+  const s = String(raw || '').toLowerCase();
+  const rules = [
+    [/bedrijfseconomie/, 'Bedrijfseconomie'],
+    [/economie/, 'Economie'],
+    [/nederlands/, 'Nederlands'],
+    [/engels/, 'Engels'],
+    [/duits/, 'Duits'],
+    [/frans/, 'Frans'],
+    [/wiskunde/, 'Wiskunde'],
+    [/natuurkunde/, 'Natuurkunde'],
+    [/scheikunde/, 'Scheikunde'],
+    [/biologie/, 'Biologie'],
+    [/aardrijkskunde/, 'Aardrijkskunde'],
+    [/geschiedenis/, 'Geschiedenis'],
+    [/informatica/, 'Informatica'],
+    [/kunst|tekenen|beeldende/, 'Kunst & tekenen'],
+    [/muziek/, 'Muziek'],
+    [/lichamelijke|bewegingsonderwijs|\blo\b/, 'Lichamelijke opvoeding'],
+  ];
+  for (const [re, vak] of rules) {
+    if (re.test(s)) return vak;
+  }
+  return String(raw || '').trim() || 'Overig';
+}
+
+function countIdFor(containerId) {
+  if (containerId === 'pills-toets') return 'count-toets';
+  if (containerId === 'pills-huiswerk') return 'count-huiswerk';
+  return 'count-voorkeur';
+}
+
+function ensurePill(containerId, vak) {
+  if (!VAKKEN.includes(vak)) {
+    VAKKEN.push(vak);
+    if (!VAK_ICONS[vak]) VAK_ICONS[vak] = 'ti-book';
+    const selected = getSelected(containerId);
+    makePills(containerId, countIdFor(containerId));
+    selected.forEach(v => {
+      const btn = document.querySelector(`#${containerId} .pill[data-value="${CSS.escape(v)}"]`);
+      if (btn) {
+        btn.classList.add('selected');
+        btn.setAttribute('aria-checked', 'true');
+      }
+    });
+    updateGroupCounter(containerId, countIdFor(containerId));
+  }
+  return document.querySelector(`#${containerId} .pill[data-value="${CSS.escape(vak)}"]`);
+}
+
+function selectPill(containerId, vak) {
+  const btn = ensurePill(containerId, vak);
+  if (!btn) return;
+  btn.classList.add('selected');
+  btn.setAttribute('aria-checked', 'true');
+  updateGroupCounter(containerId, countIdFor(containerId));
+}
+
+function formatTestDate(iso) {
+  const d = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return iso || '';
+  return d.toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+function applyTestTips(planning) {
+  if (!somtodayTests || somtodayTests.length === 0) return;
+  planning.forEach(item => {
+    if (item.type !== 'toets') return;
+    const tests = somtodayTests
+      .filter(t => t.datum && mapVakNaam(t.vak) === item.vak)
+      .sort((a, b) => String(a.datum).localeCompare(String(b.datum)));
+    if (tests.length === 0) return;
+    const next = tests[0];
+    const dateLabel = formatTestDate(next.datum);
+    const topic = next.onderwerp && next.onderwerp.toLowerCase() !== item.vak.toLowerCase()
+      ? `: ${next.onderwerp}` : '';
+    item.tip = `Toets${topic}${dateLabel ? ` — ${dateLabel}` : ''}. Bereid je voor met samenvatten en oefenen.`;
+  });
+}
+
+function selectMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-option').forEach(btn => {
+    const active = btn.dataset.mode === mode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  const manualForm = document.getElementById('dalton-form');
+  const stPanel = document.getElementById('somtoday-panel');
+  if (manualForm) manualForm.hidden = mode !== 'manual';
+  if (stPanel) stPanel.hidden = mode !== 'somtoday';
+  if (mode === 'manual') {
+    smoothScrollTo(manualForm, 'start');
+  } else {
+    smoothScrollTo(stPanel, 'start');
+  }
+}
+
+let ssoLogin = null;
+
+async function somtodaySsoStart() {
+  const btn = document.getElementById('st-sso-start');
+  if (btn) {
+    btn.classList.add('is-loading');
+    btn.disabled = true;
+  }
+  setSomtodayStatus('Somtoday-login openen…');
+  try {
+    const res = await fetch('/api/somtoday/sso/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      setSomtodayStatus(data.error || 'De Somtoday-login openen is niet gelukt.', true);
+      return;
+    }
+    ssoLogin = { id: data.id, url: data.url };
+    const link = document.getElementById('st-sso-open');
+    if (link) {
+      link.href = data.url;
+      link.hidden = false;
+    }
+    let opened = null;
+    try { opened = window.open(data.url, '_blank', 'noopener'); } catch { opened = null; }
+    setSomtodayStatus(
+      opened
+        ? 'Log in op het nieuwe tabblad. Kopieer daarna de link die begint met somtoday:// en plak die hieronder.'
+        : 'Klik op de link hierboven om de Somtoday-login te openen. Kopieer daarna de link die begint met somtoday:// en plak die hieronder.',
+      false
+    );
+  } catch {
+    setSomtodayStatus('De server is niet bereikbaar. Draai de app met npm run dev.', true);
+  } finally {
+    if (btn) {
+      btn.classList.remove('is-loading');
+      btn.disabled = false;
+    }
+  }
+}
+
+async function somtodaySsoComplete() {
+  const input = document.getElementById('st-sso-callback');
+  const btn = document.getElementById('st-sso-complete');
+  const callback = input?.value.trim() || '';
+  if (!ssoLogin) {
+    setSomtodayStatus('Klik eerst op "Naar Somtoday-login" en log in.', true);
+    return;
+  }
+  if (!callback) {
+    setSomtodayStatus('Plak eerst de link die begint met somtoday:// (of alleen de code).', true);
+    return;
+  }
+  const label = btn?.querySelector('.btn-label');
+  if (btn) {
+    btn.classList.add('is-loading');
+    btn.disabled = true;
+  }
+  if (label) label.textContent = 'Inloggen';
+  setSomtodayStatus('Je login controleren bij Somtoday…');
+  try {
+    const res = await fetch('/api/somtoday/sso/complete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: ssoLogin.id, callback }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      setSomtodayStatus(data.error || 'Inloggen is niet gelukt.', true);
+      return;
+    }
+    if (input) input.value = '';
+    ssoLogin = null;
+    const link = document.getElementById('st-sso-open');
+    if (link) link.hidden = true;
+    applySomtodayLogin(data, true);
+  } catch {
+    setSomtodayStatus('De server is niet bereikbaar. Draai de app met npm run dev.', true);
+  } finally {
+    if (btn) {
+      btn.classList.remove('is-loading');
+      btn.disabled = false;
+    }
+    if (label) label.textContent = 'Maak mijn planning';
+  }
+}
+
+function initSomtoday() {
+  fetch('/api/somtoday/session')
+    .then(r => r.json())
+    .then(data => {
+      if (data && data.loggedIn) {
+        currentMode = 'somtoday';
+        document.querySelectorAll('.mode-option').forEach(btn => {
+          const active = btn.dataset.mode === 'somtoday';
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        const stPanel = document.getElementById('somtoday-panel');
+        if (stPanel) stPanel.hidden = false;
+        applySomtodayLogin(data, false);
+      }
+    })
+    .catch(() => {});
+}
+
+function setSomtodayStatus(text, isError) {
+  const el = document.getElementById('st-status');
+  if (!el) return;
+  el.textContent = text || '';
+  el.classList.toggle('error', !!isError);
+  el.classList.toggle('success', !!text && !isError);
+}
+
+function applySomtodayLogin(data, autoPlan) {
+  somtodayTests = Array.isArray(data.tests) ? data.tests : [];
+  const who = data.naam || '';
+  let msg = who ? `Ingelogd als ${who}.` : 'Je bent ingelogd.';
+  if (data.warning) msg += ` ${data.warning}`;
+  setSomtodayStatus(msg, false);
+  renderSomtodayTests();
+
+  if (!autoPlan) return;
+
+  // Auto-select the subjects that have upcoming tests.
+  clearGroup('pills-toets');
+  const subjects = [];
+  somtodayTests.forEach(t => {
+    const vak = mapVakNaam(t.vak);
+    if (!subjects.includes(vak)) subjects.push(vak);
+  });
+  subjects.forEach(vak => selectPill('pills-toets', vak));
+
+  const manualForm = document.getElementById('dalton-form');
+  if (manualForm) manualForm.hidden = false;
+
+  if (subjects.length > 0) {
+    buildPlanning();
+  } else {
+    setSomtodayStatus(`Ingelogd${who ? ` als ${who}` : ''}, maar er zijn geen komende toetsen gevonden. Kies hieronder zelf je vakken.`, false);
+    smoothScrollTo(manualForm, 'start');
+  }
+}
+
+function renderSomtodayTests() {
+  const section = document.getElementById('st-tests-section');
+  const list = document.getElementById('st-tests-list');
+  if (!section || !list) return;
+  section.hidden = false;
+  list.innerHTML = '';
+
+  if (somtodayTests.length === 0) {
+    list.innerHTML = '<p class="tests-empty">Geen komende toetsen gevonden in Somtoday.</p>';
+    return;
+  }
+
+  somtodayTests.forEach(test => {
+    const row = document.createElement('div');
+    row.className = 'test-row';
+    const dateLabel = test.datum ? formatTestDate(test.datum) : '';
+    const timeLabel = test.begin && String(test.begin).length >= 16
+      ? String(test.begin).slice(11, 16) : '';
+    const subject = mapVakNaam(test.vak);
+    const topic = test.onderwerp && test.onderwerp.toLowerCase() !== String(test.vak || '').toLowerCase()
+      ? test.onderwerp : '';
+    row.innerHTML = `
+      <span class="test-date">${escapeHtml(dateLabel)}${timeLabel ? `<small>${escapeHtml(timeLabel)}</small>` : ''}</span>
+      <span class="test-info">
+        <span class="test-vak">${escapeHtml(subject)}</span>
+        ${topic ? `<span class="test-topic">${escapeHtml(topic)}</span>` : ''}
+      </span>
+      <span class="test-soort">${escapeHtml(test.soort || 'Toets')}</span>
+    `;
+    list.appendChild(row);
+  });
+}
+
+async function somtodayLogout() {
+  try {
+    await fetch('/api/somtoday/logout', { method: 'POST' });
+  } catch { /* ignore */ }
+  somtodayTests = [];
+  const section = document.getElementById('st-tests-section');
+  if (section) section.hidden = true;
+  const list = document.getElementById('st-tests-list');
+  if (list) list.innerHTML = '';
+  setSomtodayStatus('Je bent uitgelogd.', false);
+  const result = document.getElementById('result');
+  if (result) result.style.display = 'none';
+  showToast('Uitgelogd');
+}
+
 // ── App Initialization ───────────────────────────────────────────────────────
 function init() {
   createDaySelection();
@@ -611,6 +915,7 @@ function init() {
   makePills('pills-toets', 'count-toets');
   makePills('pills-huiswerk', 'count-huiswerk');
   makePills('pills-voorkeur', 'count-voorkeur');
+  initSomtoday();
 }
 
 if (typeof document !== 'undefined') {

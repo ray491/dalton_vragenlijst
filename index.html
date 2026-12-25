@@ -50,7 +50,109 @@
       </p>
     </section>
 
-    <form id="dalton-form" onsubmit="event.preventDefault(); submitForm();">
+    <!-- Keuze: Somtoday of zelf invullen -->
+    <section class="apple-card mode-card" aria-labelledby="label-mode">
+      <div class="card-header">
+        <div class="step-badge step-purple"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i></div>
+        <div class="header-text">
+          <div class="header-top">
+            <h2 id="label-mode">Hoe wil je je planning maken?</h2>
+          </div>
+          <p class="card-hint">Log in met Somtoday en je planning wordt automatisch gemaakt op basis van je aankomende toetsen. Of vul je vakken zelf in.</p>
+        </div>
+      </div>
+      <div class="mode-grid">
+        <button type="button" class="mode-option" data-mode="somtoday" aria-pressed="false" onclick="selectMode('somtoday')">
+          <span class="mode-icon"><i class="ti ti-school" aria-hidden="true"></i></span>
+          <span class="mode-text">
+            <span class="mode-title">Login met Somtoday</span>
+            <span class="mode-desc">Je logt veilig in bij Somtoday. Wij halen je toetsen op en maken je planning.</span>
+          </span>
+        </button>
+        <button type="button" class="mode-option" data-mode="manual" aria-pressed="false" onclick="selectMode('manual')">
+          <span class="mode-icon"><i class="ti ti-writing" aria-hidden="true"></i></span>
+          <span class="mode-text">
+            <span class="mode-title">Zelf invullen</span>
+            <span class="mode-desc">Kies je daltondagen en vakken handmatig.</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Somtoday login -->
+    <section class="apple-card card-somtoday" id="somtoday-panel" hidden aria-labelledby="label-somtoday">
+      <div class="card-header">
+        <div class="step-badge step-blue">S</div>
+        <div class="header-text">
+          <div class="header-top">
+            <h2 id="label-somtoday">Inloggen met Somtoday</h2>
+          </div>
+          <p class="card-hint">Je logt in op de echte website van Somtoday. Deze app vraagt nooit om je wachtwoord.</p>
+        </div>
+      </div>
+      <div class="somtoday-body">
+        <ol class="login-steps">
+          <li>
+            <span class="login-step-num">1</span>
+            <span class="login-step-text"><strong>Ga naar Somtoday.</strong> Je opent de officiële inlogpagina van Somtoday in een nieuw tabblad.</span>
+          </li>
+          <li>
+            <span class="login-step-num">2</span>
+            <span class="login-step-text"><strong>Log in zoals je altijd doet.</strong> Kies je school en log in. Dit werkt ook met Microsoft of Google.</span>
+          </li>
+          <li>
+            <span class="login-step-num">3</span>
+            <span class="login-step-text"><strong>Kopieer de link die je daarna krijgt.</strong> Je browser gaat naar een adres dat begint met <code>somtoday://</code>. Kopieer dat hele adres en plak het hieronder.</span>
+          </li>
+        </ol>
+        <div class="sso-actions">
+          <button type="button" class="btn-primary" id="st-sso-start" onclick="somtodaySsoStart()">
+            <span class="btn-icon"><i class="ti ti-external-link" aria-hidden="true"></i></span>
+            <span class="btn-label">Naar Somtoday-login</span>
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <a class="sso-open-link" id="st-sso-open" href="#" target="_blank" rel="noopener" hidden>Opent er geen nieuw tabblad? Klik hier om de Somtoday-login te openen</a>
+        </div>
+        <label class="sso-field-label" for="st-sso-callback">Plak hier de link die begint met <code>somtoday://</code></label>
+        <input type="text" id="st-sso-callback" autocomplete="off" placeholder="somtoday://nl.topicus.somtoday.leerling/oauth/callback?...">
+        <button type="button" class="btn-primary" id="st-sso-complete" onclick="somtodaySsoComplete()">
+          <span class="btn-icon"><i class="ti ti-wand" aria-hidden="true"></i></span>
+          <span class="btn-label">Maak mijn planning</span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <p class="somtoday-status" id="st-status" role="status"></p>
+        <details class="sso-help">
+          <summary>Lukt het niet om de link te kopiëren?</summary>
+          <p>In Chrome verandert de adresbalk soms niet. Doe dan dit:</p>
+          <ol>
+            <li>Druk op <strong>F12</strong> op je toetsenbord. Er opent een venster in je browser.</li>
+            <li>Klik bovenaan op <strong>Netwerk</strong> (in het Engels: Network).</li>
+            <li>Log opnieuw in bij Somtoday.</li>
+            <li>Klik in de lijst op de laatste regel die begint met <code>somtoday://</code>.</li>
+            <li>Kopieer de tekst achter <code>location:</code> en plak die hierboven.</li>
+          </ol>
+        </details>
+        <div class="trust-box" aria-label="Waarom is dit veilig">
+          <h3 class="trust-title"><i class="ti ti-shield-check" aria-hidden="true"></i> Waarom is dit veilig?</h3>
+          <ul class="trust-list">
+            <li>Je typt je wachtwoord alleen op <strong>inloggen.somtoday.nl</strong>, nooit op deze website. Deze app kan je wachtwoord dus niet zien of opslaan.</li>
+            <li>De link die je plakt is een tijdelijke code. De code werkt maar één keer en verloopt binnen een paar minuten.</li>
+            <li>Deze app gebruikt de code alleen om je komende toetsen op te halen en je planning te maken.</li>
+            <li>Je kunt de toegang altijd sluiten met de knop <strong>Uitloggen</strong>, of door je Somtoday-wachtwoord te wijzigen.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="somtoday-tests" id="st-tests-section" hidden>
+        <div class="tests-head">
+          <h3>Toetsen uit Somtoday</h3>
+          <button type="button" class="clear-step-btn" onclick="somtodayLogout()">Uitloggen</button>
+        </div>
+        <div class="tests-list" id="st-tests-list"></div>
+        <p class="tests-note">Je planning is op deze toetsen gebaseerd. Je kunt je selectie in de stappen hieronder nog aanpassen en opnieuw genereren.</p>
+      </div>
+    </section>
+
+    <form id="dalton-form" hidden onsubmit="event.preventDefault(); submitForm();">
       
       <!-- STAP 1: Daltondagen Selectie -->
       <section class="apple-card card-days" role="group" aria-labelledby="label-days">

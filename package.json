@@ -4,7 +4,8 @@
   "description": "Daltonuur Aanmelding - Static HTML questionnaire",
   "main": "index.html",
   "scripts": {
-    "dev": "python3 -m http.server 8000",
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
     "test": "echo \"No tests configured\" && exit 0"
   },
   "keywords": ["dalton", "questionnaire", "static"],
